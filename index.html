@@ -1,0 +1,516 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Developer portfolio showcasing Python, Django, business applications, websites and data-driven software projects.">
+    <title>Paul M. Karugu | Developer Portfolio</title>
+
+    <style>
+        :root {
+            --background: #0b1120;
+            --surface: #111c30;
+            --surface-light: #192740;
+            --text: #e8eef8;
+            --muted: #a4b1c5;
+            --accent: #53b7e8;
+            --border: #293750;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: var(--background);
+            color: var(--text);
+            line-height: 1.7;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .container {
+            width: min(1100px, 90%);
+            margin: auto;
+        }
+
+        header {
+            border-bottom: 1px solid var(--border);
+            padding: 20px 0;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .logo {
+            font-size: 21px;
+            font-weight: bold;
+            color: var(--accent);
+        }
+
+        nav ul {
+            display: flex;
+            gap: 25px;
+            list-style: none;
+            flex-wrap: wrap;
+        }
+
+        nav a:hover,
+        .project-link:hover {
+            color: var(--accent);
+        }
+
+        .hero {
+            padding: 110px 0 90px;
+            max-width: 850px;
+        }
+
+        .eyebrow {
+            color: var(--accent);
+            font-weight: bold;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-size: 13px;
+        }
+
+        h1 {
+            font-size: clamp(38px, 6vw, 65px);
+            line-height: 1.15;
+            margin: 20px 0;
+        }
+
+        .hero p,
+        .section-intro {
+            color: var(--muted);
+            font-size: 17px;
+            max-width: 750px;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-top: 30px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 22px;
+            border-radius: 6px;
+            font-weight: bold;
+            border: 1px solid var(--accent);
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: #081321;
+        }
+
+        .btn-secondary {
+            color: var(--accent);
+        }
+
+        section {
+            padding: 75px 0;
+            border-top: 1px solid var(--border);
+        }
+
+        .section-title {
+            font-size: 32px;
+            margin-bottom: 12px;
+        }
+
+        .section-intro {
+            margin-bottom: 35px;
+        }
+
+        .about-box {
+            background: var(--surface);
+            padding: 30px;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+        }
+
+        .projects {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 22px;
+        }
+
+        .project {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 25px;
+            transition: transform 0.2s, border-color 0.2s;
+        }
+
+        .project:hover {
+            transform: translateY(-4px);
+            border-color: var(--accent);
+        }
+
+        .project h3 {
+            font-size: 21px;
+            margin-bottom: 12px;
+        }
+
+        .project p {
+            color: var(--muted);
+            margin-bottom: 18px;
+        }
+
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+
+        .tag {
+            background: var(--surface-light);
+            color: var(--accent);
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-size: 12px;
+        }
+
+        .project-link {
+            color: var(--accent);
+            font-weight: bold;
+        }
+
+        .skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .skill {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            padding: 12px 18px;
+            border-radius: 6px;
+        }
+
+        .contact-box {
+            background: var(--surface);
+            padding: 35px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+        }
+
+        footer {
+            padding: 25px 0;
+            text-align: center;
+            color: var(--muted);
+            border-top: 1px solid var(--border);
+            font-size: 14px;
+        }
+
+        @media (max-width: 700px) {
+            nav {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            nav ul {
+                gap: 15px;
+            }
+
+            .projects {
+                grid-template-columns: 1fr;
+            }
+
+            .hero {
+                padding: 75px 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="container">
+        <nav>
+            <a href="#" class="logo">PMK.</a>
+
+            <ul>
+                <li><a href="#about">About</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<main>
+
+    <div class="container">
+        <section class="hero" style="border-top: none;">
+            <span class="eyebrow">Developer | Software & Data Solutions</span>
+
+            <h1>Building practical software solutions for real-world problems.</h1>
+
+            <p>
+                I'm Paul M. Karugu, a financial accounting professional
+                and software developer interested in building business
+                applications, web platforms, automation tools and
+                data-driven solutions.
+            </p>
+
+            <div class="buttons">
+                <a href="#projects" class="btn btn-primary">Explore My Projects</a>
+                <a href="https://github.com/P-K-M"
+                   target="_blank" rel="noopener noreferrer"
+                   class="btn btn-secondary">GitHub Profile</a>
+            </div>
+        </section>
+    </div>
+
+    <section id="about">
+        <div class="container">
+            <h2 class="section-title">About Me</h2>
+
+            <p class="section-intro">
+                Combining financial and business knowledge with
+                software development to solve practical problems.
+            </p>
+
+            <div class="about-box">
+                <p>
+                    My background in financial accounting has given me
+                    an understanding of business processes, reporting
+                    and operational challenges.
+                </p>
+
+                <p style="margin-top: 15px;">
+                    I apply this knowledge in software development,
+                    building websites, business applications and
+                    automation solutions using Python and modern
+                    development technologies.
+                </p>
+
+                <p style="margin-top: 15px;">
+                    My interests include backend development,
+                    data analysis, API integrations and software
+                    solutions for business operations.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects">
+        <div class="container">
+            <h2 class="section-title">Selected Projects</h2>
+
+            <p class="section-intro">
+                A selection of software and web development projects.
+            </p>
+
+            <div class="projects">
+
+                <article class="project">
+                    <h3>Dumara Auto Spares</h3>
+
+                    <p>
+                        An online automotive spare-parts marketplace
+                        developed for the Kenyan market, with product
+                        discovery, vehicle-based filtering and
+                        e-commerce workflows.
+                    </p>
+
+                    <div class="tags">
+                        <span class="tag">Python</span>
+                        <span class="tag">Django</span>
+                        <span class="tag">JavaScript</span>
+                        <span class="tag">SQLite</span>
+                        <span class="tag">REST APIs</span>
+                    </div>
+
+                    <a class="project-link"
+                       href="https://github.com/P-K-M/dumara-auto-spares"
+                       target="_blank" rel="noopener noreferrer">
+                        View Source Code →
+                    </a>
+                    <br>
+                    <a class="project-link"
+                       href="https://www.dumaraautospares.com"
+                       target="_blank" rel="noopener noreferrer">
+                        Visit Website →
+                    </a>
+                    <br>
+                    <a class="project-link"
+                       href="https://github.com/P-K-M/dumara-auto-spares/blob/main/docs/DUMARA_CASE_STUDY.md"
+                       target="_blank" rel="noopener noreferrer">
+                        Read Case Study →
+                    </a>
+                </article>
+
+                <article class="project">
+                    <h3>Standard Weighing Suite</h3>
+
+                    <p>
+                        Software development project focused on
+                        weighing-industry operations, including
+                        weighbridges and other weighing scales.
+                    </p>
+
+                    <div class="tags">
+                        <span class="tag">Python</span>
+                        <span class="tag">Software Development</span>
+                        <span class="tag">Business Applications</span>
+                    </div>
+
+                    <a class="project-link"
+                       href="https://github.com/P-K-M"
+                       target="_blank" rel="noopener noreferrer">
+                        Explore GitHub Profile →
+                    </a>
+                </article>
+
+                <article class="project">
+                    <h3>Standard Scales & Systems</h3>
+
+                    <p>
+                        Website development project for a business
+                        operating in the weighing and scales industry.
+                    </p>
+
+                    <div class="tags">
+                        <span class="tag">HTML</span>
+                        <span class="tag">CSS</span>
+                        <span class="tag">JavaScript</span>
+                    </div>
+
+                    <a class="project-link"
+                       href="https://github.com/P-K-M"
+                       target="_blank" rel="noopener noreferrer">
+                        Explore GitHub Profile →
+                    </a>
+                </article>
+
+                <article class="project">
+                    <h3>Stitches By Tish</h3>
+
+                    <p>
+                        Website development project demonstrating
+                        web design and implementation for a
+                        business website.
+                    </p>
+
+                    <div class="tags">
+                        <span class="tag">HTML</span>
+                        <span class="tag">CSS</span>
+                        <span class="tag">JavaScript</span>
+                    </div>
+
+                    <a class="project-link"
+                       href="https://github.com/P-K-M"
+                       target="_blank" rel="noopener noreferrer">
+                        Explore GitHub Profile →
+                    </a>
+                </article>
+
+                <article class="project">
+                    <h3>Trading Algorithms</h3>
+
+                    <p>
+                        Personal development work involving Python-based
+                        trading algorithms and API integrations,
+                        including market-data processing.
+                    </p>
+
+                    <div class="tags">
+                        <span class="tag">Python</span>
+                        <span class="tag">Alpaca API</span>
+                        <span class="tag">Data Analysis</span>
+                    </div>
+
+                    <a class="project-link"
+                       href="https://github.com/P-K-M"
+                       target="_blank" rel="noopener noreferrer">
+                        Explore GitHub Profile →
+                    </a>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="skills">
+        <div class="container">
+            <h2 class="section-title">Technical Skills</h2>
+
+            <p class="section-intro">
+                Technologies and tools used across my development work.
+            </p>
+
+            <div class="skills">
+                <span class="skill">Python</span>
+                <span class="skill">Django</span>
+                <span class="skill">HTML5</span>
+                <span class="skill">CSS3</span>
+                <span class="skill">JavaScript</span>
+                <span class="skill">SQLite</span>
+                <span class="skill">PostgreSQL</span>
+                <span class="skill">Pandas</span>
+                <span class="skill">REST APIs</span>
+                <span class="skill">Docker</span>
+                <span class="skill">Git</span>
+                <span class="skill">GitHub</span>
+                <span class="skill">PyCharm</span>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <div class="container">
+            <h2 class="section-title">Let's Connect</h2>
+
+            <div class="contact-box">
+                <p>
+                    Interested in software development, data-related
+                    projects, business automation or freelance
+                    collaboration?
+                </p>
+
+                <div class="buttons">
+                    <a class="btn btn-primary"
+                       href="https://github.com/P-K-M"
+                       target="_blank" rel="noopener noreferrer">
+                        Contact Me on GitHub
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    <div class="container">
+        <p>© 2026 Paul M. Karugu. All rights reserved.</p>
+        <p>Built with HTML, CSS and JavaScript.</p>
+    </div>
+</footer>
+
+</body>
+</html>
